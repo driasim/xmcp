@@ -1283,6 +1283,24 @@ async def get_dm_events(dm_conversation_id: str, count: Optional[int] = 100, cur
 # ACCOUNT GROUP - Profile management
 # =============================================================================
 
+@conditional_tool("schedule_tweet", "Schedule a tweet for later posting (not yet implemented)")
+async def schedule_tweet(text: str, schedule_at: str) -> Dict:
+    """Schedule a tweet for later posting (stub)."""
+    raise NotImplementedError("schedule_tweet is not yet implemented")
+
+
+@conditional_tool("get_scheduled_tweets", "Get all scheduled tweets (not yet implemented)")
+async def get_scheduled_tweets() -> Dict:
+    """Get scheduled tweets (stub)."""
+    raise NotImplementedError("get_scheduled_tweets is not yet implemented")
+
+
+@conditional_tool("delete_scheduled_tweet", "Delete a scheduled tweet (not yet implemented)")
+async def delete_scheduled_tweet(tweet_id: str) -> Dict:
+    """Delete a scheduled tweet (stub)."""
+    raise NotImplementedError("delete_scheduled_tweet is not yet implemented")
+
+
 @conditional_tool("get_me", "Get your own user profile")
 async def get_me() -> Dict:
     """Gets the authenticated user's profile."""
