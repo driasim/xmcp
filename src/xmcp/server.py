@@ -297,7 +297,7 @@ async def get_tweet_details(tweet_id: str) -> Dict:
 
     result = tweet.data if tweet.data else None
     if result and tweet.includes:
-        users = {u.id: u.data for u in tweet.includes.get("users", [])}
+        users = {str(u.id): u.data for u in tweet.includes.get("users", [])}
         result["author"] = users.get(result.get("author_id"))
     return result
 
