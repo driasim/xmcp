@@ -562,8 +562,9 @@ async def get_article(url: str) -> Dict:
         client, _ = initialize_twitter_clients()
         tweet = client.get_tweet(id=tweet_id, tweet_fields=["id", "text", "entities"])
 
-        if tweet.data and hasattr(tweet.data, 'entities') and tweet.data.entities:
-            urls = tweet.data.entities.get('urls', [])
+        if tweet.data:
+            entities = tweet.data.get('entities', {}) if hasattr(tweet.data, 'get') else {}
+            urls = entities.get('urls', [])
             for u in urls:
                 expanded = u.get('expanded_url', '')
                 if '/i/article/' in expanded:
