@@ -377,8 +377,7 @@ async def get_latest_timeline(count: Optional[int] = 100) -> Dict:
     client, _ = initialize_twitter_clients()
     tweets = client.get_home_timeline(
         max_results=min(count, 100),
-        tweet_fields=["id", "text", "created_at", "author_id", "public_metrics"],
-        exclude=["replies", "retweets"]
+        tweet_fields=["id", "text", "created_at", "author_id", "public_metrics"]
     )
     return {
         "tweets": [tweet.data for tweet in (tweets.data or [])]
