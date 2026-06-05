@@ -533,9 +533,8 @@ async def search_articles(query: str, count: Optional[int] = 50, cursor: Optiona
 @conditional_tool("get_trends", "Retrieves trending topics on Twitter")
 async def get_trends(woeid: Optional[int] = 1, count: Optional[int] = 50) -> List[Dict]:
     """Fetches trending topics. WOEID 1 = Worldwide."""
-    _, v1_api = initialize_twitter_clients()
-    trends = v1_api.get_place_trends(id=woeid)
-    trends = trends[0]["trends"]
+    client, _ = initialize_twitter_clients()
+    trends = client.get_trends(woeid=woeid)
     return trends[:count]
 
 
